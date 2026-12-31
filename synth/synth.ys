@@ -1,0 +1,5 @@
+read_verilog rtl/systolic_pe.v rtl/postproc_quant.v rtl/systolic_array_4x4.v rtl/systolic_accel_top.v
+hierarchy -check -top systolic_accel_top
+proc; opt; fsm; opt; memory; opt; techmap; opt
+check -assert
+stat

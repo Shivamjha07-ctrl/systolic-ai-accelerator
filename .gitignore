@@ -1,0 +1,7 @@
+*.vvp
+*.vcd
+*.fst
+*.log
+__pycache__/
+*.pyc
+obj_dir/

@@ -1,0 +1,16 @@
+name: Systolic AI Accelerator Lint, NumPy Co-Sim & Synthesis CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Open-Source EDA Toolchain & NumPy
+        run: |
+          sudo apt-get update && sudo apt-get install -y iverilog verilator yosys python3-numpy
+      - name: Verilator Strict Lint (-Wall)
+        run: make lint
+      - name: Bit-Exact NumPy GEMM Co-Verification (55 Tiles)
+        run: make sim
+      - name: Yosys Logic Synthesis & Zero-Latch Check
+        run: make synth
